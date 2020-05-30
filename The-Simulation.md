@@ -6,9 +6,7 @@ The simulation begins with only the cars on the main road (instantiated manually
 # Main Road
 This is the road the car with the camera attached travels on. The main road has an IntersectionManager.cs script that controls intersection spawning. Perpendicular roads are spawned onto the main road, creating the intersections. Intersections are created at runtime and the locations can be set in the script. The script also has car spawners that instantiate cars on the two sides of the main road. Cars on the main road are only spawned a certain distance ahead of the main car to save system resources. Cars spawned on the side of the main car will continue driving until they reach the end of the main road. Cars spawned on the other side of the main car will be deleted once they are outside of the view of the camera. 
 
-TODO: Figure out how to control car spawning rate on the main road so that cars do not crash (when previously spawned cars are held up at a traffic light, the available stopping distance for each subsequently spawned car decreases until it is not physically possible for a spawned car to stop without crashing). Possible solutions: 
-* Increments how far ahead of the main car to spawn as number of existing cars increases
-* Limit how many cars can be on the road at once
+The car spawner on the same side of the main car is currently deactivated. Car spawners currently only spawn when the number of cars is under a certain limit in order to prevent crashes (when previously spawned cars are held up at a traffic light, the available stopping distance for each subsequently spawned car decreases until it is not physically possible for a spawned car to stop without crashing). It is possible there is a more dynamic way to control spawning rate and prevent crashes.
 
 # Intersections
 Intersections are created by roads perpendicular to the main road. Each intersection has a set of 4 traffic lights at the center, and one car spawner at each of its ends (one for each side of the road). 
