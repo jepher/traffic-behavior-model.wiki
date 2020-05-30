@@ -29,6 +29,7 @@ If the above conditions are met, the carBlocking variable inside the current car
 # Data Processing
 Car objects continuously compute the following variables based on their current state:
 * Stoppable distance: minimum distance required to stop, based on current velocity and max deceleration
+* Reaction distance: how far ahead a car should be to be considered a leader, based on current velocity and has a minimum value of 100
 * Gaps: calculate distance to traffic lights and leaders, if they are detected
 * Leader-follower variables (gap_desired, velocity_safe, velocity_desired), if a leader is detected 
 
